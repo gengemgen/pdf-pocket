@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7f1">
+  <meta name="description" content="Convert photos and documents on your device. PDF works offline after setup.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PDF">
+  <link rel="manifest" href="./app.webmanifest">
+  <link rel="icon" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>PDF · File converter</title>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a class="brand" href="./" aria-label="PDF home"><img src="./assets/icon-192.png" width="38" height="38" alt="">PDF</a>
+    <nav aria-label="Main navigation"><a href="#converter">Converter</a><a href="#recent">Recent files</a></nav>
+    <button id="install" class="install" type="button"><span aria-hidden="true">＋</span> Install app</button>
+  </div>
+</header>
+<main>
+  <section id="converter" aria-labelledby="page-title">
+    <div class="intro">
+      <div><h1 id="page-title">File converter<span>.</span></h1>
+      <p>Convert photos and documents right on your device.</p></div>
+      <button id="offline-status" class="status" type="button" aria-haspopup="dialog"><i aria-hidden="true"></i><span>Preparing offline…</span></button>
+    </div>
+    <div class="workspace">
+      <section class="panel source" aria-labelledby="source-title">
+        <h2 id="source-title">Source file</h2>
+        <div id="drop" class="dropzone">
+          <img id="illustration" src="./assets/paper-study.png" width="320" height="160" alt="">
+          <div id="file-symbol" class="large-file" hidden aria-hidden="true"></div>
+          <h3 id="source-name"><span class="desktop-prompt">Drop your file here</span><span class="touch-prompt">Add your file</span></h3>
+          <p id="source-detail">Choose a photo or browse your files.</p>
+          <div class="choose-row">
+            <button class="button primary" id="browse" type="button"><i class="folder-icon" aria-hidden="true"></i>Browse files</button>
+            <button class="button secondary" id="photos" type="button"><i class="photo-icon" aria-hidden="true"></i>Photos</button>
+          </div>
+          <input id="file-input" type="file" hidden>
+          <input id="photo-input" type="file" accept="image/*,.heic,.heif" hidden>
+        </div>
+      </section>
+      <section class="panel output" aria-labelledby="output-title">
+        <h2 id="output-title">Output format</h2>
+        <label class="sr" for="format">Choose output format</label>
+        <div class="select-box"><span class="doc-icon" id="format-icon" aria-hidden="true"></span>
+          <select id="format"></select>
+        </div>
+        <p id="format-detail" class="format-detail"></p>
+        <fieldset id="word-mode" hidden><legend>Word content</legend>
+          <div class="switch"><label><input type="radio" name="word-content" value="images" checked>Page images</label>
+          <label><input type="radio" name="word-content" value="text">Editable text</label></div>
+        </fieldset>
+        <label id="recognize-label" class="check" hidden><input type="checkbox" id="recognize-all"> Recognize text on every page</label>
+        <p id="fidelity" class="note" hidden></p>
+        <div class="convert-actions">
+          <button id="convert" class="button primary convert" type="button" disabled><span>Convert file</span></button>
+          <p id="progress" class="hint" role="status">Choose a file to begin.</p>
+        </div>
+      </section>
+    </div>
+    <p id="problem" class="problem" role="alert" hidden></p>
+    <section id="result" class="result" tabindex="-1" hidden aria-labelledby="result-title">
+      <div class="result-info"><div class="result-icon" aria-hidden="true">✓</div><div><h2 id="result-title">File ready</h2><p id="result-name"></p></div></div>
+      <div class="result-actions"><button id="share" type="button" class="button secondary" hidden>Share</button><a id="download" download class="button primary">Download</a></div>
+    </section>
+  </section>
+  <section id="recent" aria-labelledby="recent-title">
+    <div class="section-top"><h2 id="recent-title">Recent files</h2><span>On this device</span></div>
+    <div id="history"><p class="empty">Your converted files will appear here.</p></div>
+  </section>
+</main>
+<dialog id="guide" aria-labelledby="guide-title">
+  <div class="dialog-heading"><img src="./assets/icon-192.png" alt="" width="40" height="40"><button class="close" id="close-guide" type="button" aria-label="Close">×</button></div>
+  <h2 id="guide-title">Use PDF offline</h2>
+  <p>On iPhone or iPad, open this page in Safari. Tap <b>Share</b>, then <b>Add to Home Screen</b> and <b>Add</b>.</p>
+  <p>Open PDF from its new icon while online. When it says <b>Offline ready</b>, you can disconnect and convert files saved on your device.</p>
+  <p id="install-message" class="dialog-status" role="status"></p>
+  <button class="button secondary" id="retry" type="button" hidden>Retry offline setup</button>
+</dialog>
+<noscript><p>Enable JavaScript to convert files on this device.</p></noscript>
+<script type="module" src="./app.js"></script>
+</body></html>

@@ -1,0 +1,4 @@
+English recognition model: tesseract-ocr/tessdata_fast, eng.traineddata, Apache License 2.0.
+Source: https://github.com/tesseract-ocr/tessdata_fast
+The accompanying Apache 2.0 license also applies to this model.
+Tesseract.js and Tesseract.js-core are distributed under the accompanying license files.
